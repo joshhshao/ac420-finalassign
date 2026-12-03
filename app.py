@@ -248,29 +248,29 @@ with analysis_tab:
     # 3. Fuel-consumption assumptions
     # ---------------------------------------------------
 
-st.sidebar.header("Fuel consumption assumptions")
+    st.sidebar.header("Fuel consumption assumptions")
 
-fixed_fuel_gallons = st.sidebar.number_input(
+    fixed_fuel_gallons = st.sidebar.number_input(
     "Fixed fuel allowance per flight (gallons)",
     min_value=0.0,
     value=500.0,
     step=50.0,
 )
 
-gallons_per_mile = st.sidebar.number_input(
+    gallons_per_mile = st.sidebar.number_input(
     "Additional fuel per mile (gallons)",
     min_value=0.0,
     value=1.5,
     step=0.1,
 )
 
-fuel_gallons = (
+    fuel_gallons = (
     fixed_fuel_gallons
     + distance_miles * gallons_per_mile
 )
 
-st.sidebar.write(
-    f"Estimated fuel: **{fuel_gallons:,.0f} gallons per flight**"
+    st.sidebar.write(
+        f"Estimated fuel: **{fuel_gallons:,.0f} gallons per flight**"
 )
 
 st.sidebar.caption(
