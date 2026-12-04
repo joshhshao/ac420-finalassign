@@ -289,7 +289,7 @@ st.sidebar.caption(
     # 4. Revenue assumptions
     # ---------------------------------------------------
 
-    st.sidebar.header("Revenue assumptions")
+st.sidebar.header("Revenue assumptions")
 
     fare_source = st.sidebar.radio(
         "Revenue per passenger source",
