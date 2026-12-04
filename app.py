@@ -184,8 +184,9 @@ with help_tab:
          -The Linear Model (OLS Regression) 
          - Y = b0 +b1X1 + b2X2 + ... + e 
 
-         - Our version is 
+         -Our version is 
          - Estimated fare = $192.69 + ($0.0573 x route miles) + quarter adjustment + e
+         - we assume error = 0 
 
              The quarter adjustment is:
 
