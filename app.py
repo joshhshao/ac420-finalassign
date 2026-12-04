@@ -397,32 +397,36 @@ with analysis_tab:
         )
         st.stop()
 
-    crew_cost = st.sidebar.number_input(
-        "Crew cost ($)",
-        min_value=0.0,
-        value=3000.0,
-        step=100.0,
+    crew_cost = st.sidebar.slider(
+        "Crew cost per flight ($)",
+        min_value=0,
+        max_value=15000,
+        value=3000,
+        step=100,
     )
 
-    airport_cost = st.sidebar.number_input(
-        "Airport and ground costs ($)",
-        min_value=0.0,
-        value=2500.0,
-        step=100.0,
+    airport_cost = st.sidebar.slider(
+        "Airport and ground costs per flight ($)",
+        min_value=0,
+        max_value=15000,
+        value=2500,
+        step=100,
     )
 
-    maintenance_cost = st.sidebar.number_input(
-        "Maintenance cost ($)",
-        min_value=0.0,
-        value=2000.0,
-        step=100.0,
+    maintenance_cost = st.sidebar.slider(
+        "Maintenance cost per flight ($)",
+        min_value=0,
+        max_value=15000,
+        value=2000,
+        step=100,
     )
 
-    other_cost = st.sidebar.number_input(
-        "Other costs ($)",
-        min_value=0.0,
-        value=3000.0,
-        step=100.0,
+    other_cost = st.sidebar.slider(
+        "Other costs per flight ($)",
+        min_value=0,
+        max_value=15000,
+        value=3000,
+        step=100,
     )
 
     # ---------------------------------------------------
