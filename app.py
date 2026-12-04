@@ -184,11 +184,12 @@ with help_tab:
           Estimated fare = $192.69 + ($0.0573 x route miles)
           + quarter adjustment
 
-          The quarter adjustment is 
-          $0 in Q1 (the baseline)
-          -$11.00 in Q2
-          -$15.93 in Q3
-          +$4.01 in Q4.
+             The quarter adjustment is:
+
+        - $0 in Q1 (the baseline)
+        - -$11.00 in Q2
+        - -$15.93 in Q3
+        - +$4.01 in Q4
 
           For example, a 1,000-mile route in Q2 gives
           $192.69 + $57.30 - $11.00 = **$238.99 per passenger**.
