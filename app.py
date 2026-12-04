@@ -181,12 +181,13 @@ with help_tab:
           DOT Consumer Airfare Report data and linear regression formula for all
           four quarters of 2025
 
-         -The Linear Model (OLS Regression) 
+         - **The Linear Model (OLS Regression)** 
          - Y = b0 +b1X1 + b2X2 + ... + e 
 
-         -Our version is 
+         - **Our version is** 
          - Estimated fare = $192.69 + ($0.0573 x route miles) + quarter adjustment + e
          - we assume error = 0 
+         - (estimated on 8,126 route-quarters, R² = 0.272)
 
              The quarter adjustment is:
 
