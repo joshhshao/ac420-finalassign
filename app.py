@@ -251,39 +251,39 @@ with analysis_tab:
     st.sidebar.header("Fuel consumption assumptions")
 
     fixed_fuel_gallons = st.sidebar.number_input(
-    "Fixed fuel allowance per flight (gallons)",
-    min_value=0.0,
-    value=500.0,
-    step=50.0,
-)
+        "Fixed fuel allowance per flight (gallons)",
+        min_value=0.0,
+        value=500.0,
+        step=50.0,
+    )
 
     gallons_per_mile = st.sidebar.number_input(
-    "Additional fuel per mile (gallons)",
-    min_value=0.0,
-    value=1.5,
-    step=0.1,
-)
+        "Additional fuel per mile (gallons)",
+        min_value=0.0,
+        value=1.5,
+        step=0.1,
+    )
 
     fuel_gallons = (
-    fixed_fuel_gallons
-    + distance_miles * gallons_per_mile
-)
+        fixed_fuel_gallons
+        + distance_miles * gallons_per_mile
+    )
 
     st.sidebar.write(
         f"Estimated fuel: **{fuel_gallons:,.0f} gallons per flight**"
-)
+    )
 
-st.sidebar.caption(
-    f"Calculation: {fixed_fuel_gallons:,.0f} gallons + "
-    f"({gallons_per_mile:.1f} gallons per mile × "
-    f"{distance_miles:,.0f} miles) = "
-    f"{fuel_gallons:,.0f} gallons"
-)
+    st.sidebar.caption(
+        f"Calculation: {fixed_fuel_gallons:,.0f} gallons + "
+        f"({gallons_per_mile:.1f} gallons per mile × "
+        f"{distance_miles:,.0f} miles) = "
+        f"{fuel_gallons:,.0f} gallons"
+    )
 
-st.sidebar.caption(
-    "These are illustrative assumptions. Actual fuel use "
-    "varies by aircraft and flight conditions."
-)
+    st.sidebar.caption(
+        "These are illustrative assumptions. Actual fuel use "
+        "varies by aircraft and flight conditions."
+    )
 
     # ---------------------------------------------------
     # 4. Revenue assumptions
