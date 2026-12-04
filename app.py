@@ -239,8 +239,12 @@ with help_tab:
           exactly how much the airline earned on each segment.
         - Passengers may pay different fares, and some may be
           connecting from other flights.
+        - The fare is a market average across all airlines, not the selected airline's actual fare.
         - Results depend on the selected inputs and do not establish
           the airline's actual route profit.
+        - Cargo revenue is a user assumption, not reported data.
+        - The model explains about 27% of fare variation (R-squared = 0.272), so a single route's fare can differ a lot from the estimate.
+
         """
     )
 with analysis_tab:
