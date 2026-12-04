@@ -6,7 +6,9 @@ st.set_page_config(
     layout="wide",
 )
 
-analysis_tab, code_tab = st.tabs(["Route analysis", "View code"])
+analysis_tab, code_tab, sources_tab, help_tab = st.tabs(
+    ["Route analysis", "View code", "Sources & attribution", "Theory & help"]
+)
 
 # Display the current app.py file in the second tab.
 with code_tab:
@@ -17,7 +19,124 @@ with code_tab:
             st.code(source_file.read(), language="python")
     except OSError:
         st.error("The source code could not be read.")
+with sources_tab:
+    st.header("Sources & attribution")
 
+    st.subheader("Traffic data")
+    st.markdown(
+        """
+        **Bureau of Transportation Statistics — T-100 Domestic Segment**
+
+        The app uses reported 2025 traffic data for passengers,
+        available seats, departures, route distance and airlines.
+
+        [View the BTS T-100 data](https://www.transtats.bts.gov/)
+        """
+    )
+
+    st.subheader("Fuel price data")
+    st.markdown(
+        """
+        **Bureau of Transportation Statistics — Schedule P-12(a)**
+
+        The app calculates an airline's average scheduled domestic
+        fuel price per gallon from reported fuel costs and gallons.
+
+        [View BTS fuel cost and consumption data](
+        https://www.transtats.bts.gov/fuel.asp)
+        """
+    )
+
+    st.subheader("Fare model")
+    st.markdown(
+        """
+        The app's fare regression uses coefficients described in the
+        project code as being based on the DOT Consumer Airfare Report.
+        The result is an estimate, not a specific airline's reported
+        revenue per passenger.
+
+        [View the DOT Domestic Airfare Consumer Report](
+        https://www.transportation.gov/policy/aviation-policy/domestic-airfare-consumer-report)
+        """
+    )
+
+    st.subheader("Code and tools")
+    st.markdown(
+        """
+        This app was built with Python, Streamlit and pandas.
+        Code assistance was provided by OpenAI's Codex.
+
+        - [Streamlit documentation](https://docs.streamlit.io/)
+        - [pandas documentation](https://pandas.pydata.org/docs/)
+        """
+    )
+
+    st.caption(
+        "Add citations here for any other code, tutorials or data "
+        "sources used in the project."
+    )
+
+
+with help_tab:
+    st.header("Theory & help")
+
+    st.subheader("What does this app answer?")
+    st.write(
+        "The app explores how a route might perform financially "
+        "under a set of revenue and cost assumptions. Its result "
+        "is a scenario, not the airline's actual reported profit."
+    )
+
+    st.subheader("How to use the app")
+    st.markdown(
+        """
+        1. Select a quarter, origin, destination and airline.
+        2. Review the reported passengers, seats and departures.
+        3. Choose the fare estimate or enter your own value.
+        4. Adjust fuel, cargo revenue and other cost assumptions.
+        5. Review estimated profit or loss and break-even load factor.
+        """
+    )
+
+    st.subheader("Key calculations")
+    st.markdown(
+        """
+        **Load factor** = passengers ÷ available seats
+
+        **Estimated fuel per flight** = fixed fuel allowance
+        + (route miles × gallons per mile)
+
+        **Fuel cost per flight** = estimated gallons
+        × reported average fuel price per gallon
+
+        **Estimated passenger revenue** = passengers
+        × assumed revenue per passenger
+
+        **Estimated cargo revenue** = departures
+        × assumed cargo revenue per flight
+
+        **Estimated profit or loss** = estimated total revenue
+        − estimated total costs
+
+        **Break-even load factor** = costs remaining after cargo
+        revenue ÷ (available seats × revenue per passenger)
+        """
+    )
+
+    st.subheader("Understanding the limitations")
+    st.markdown(
+        """
+        - The fuel price is an airline-wide domestic average, not
+          the price paid for one flight.
+        - Fuel consumption and other operating costs are assumptions.
+        - The fare model estimates a market fare; it does not reveal
+          exactly how much the airline earned on each segment.
+        - Passengers may pay different fares, and some may be
+          connecting from other flights.
+        - Results depend on the selected inputs and do not establish
+          the airline's actual route profit.
+        """
+    )
 with analysis_tab:
     st.title("✈️ Airline Route Profitability")
 
