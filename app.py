@@ -122,7 +122,51 @@ with help_tab:
         revenue ÷ (available seats × revenue per passenger)
         """
     )
+    st.subheader("How fuel cost is calculated")
 
+    st.markdown(
+        """
+        The app estimates fuel cost in two steps:
+
+        **1. Estimate gallons used per flight**
+
+        Estimated gallons = fixed fuel allowance
+        + (route distance in miles × gallons per mile)
+
+        The fixed allowance and gallons-per-mile rate are
+        adjustable assumptions. They are not actual fuel-use
+        measurements for the selected flight.
+
+        For example, using a fixed allowance of 500 gallons,
+        1.5 gallons per mile and a 1,000-mile route:
+
+        **500 + (1.5 × 1,000) = 2,000 gallons per flight**
+
+        **2. Calculate the fuel cost**
+
+        Estimated fuel cost per flight = estimated gallons
+        × average fuel price per gallon
+
+        The fuel price comes from BTS data. The app divides the
+        selected airline's total reported scheduled domestic fuel
+        cost by its reported fuel gallons for the selected quarter.
+
+        If the reported average price were $3 per gallon, the example
+        would produce:
+
+        **2,000 gallons × $3 = $6,000 per flight**
+
+        The app multiplies the estimated cost per flight by the
+        number of departures to estimate the total fuel cost for
+        the selected quarter.
+        """
+    )
+
+    st.caption(
+        "The BTS price is an airline-wide domestic average, not "
+        "the exact price paid for this route. Actual fuel use varies "
+        "with aircraft type, weather, loading and flight conditions."
+    )
     st.subheader("Understanding the limitations")
     st.markdown(
         """
