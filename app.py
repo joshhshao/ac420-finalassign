@@ -167,6 +167,62 @@ with help_tab:
         "the exact price paid for this route. Actual fuel use varies "
         "with aircraft type, weather, loading and flight conditions."
     )
+    st.subheader("How revenue is calculated")
+    st.markdown(
+"""
+        Total revenue has two parts: passenger revenue and
+        cargo revenue. 
+
+        **1. Revenue per passenger**
+
+        The user chooses between two sources:
+
+        - **Regression estimate** — a fare model using
+          DOT Consumer Airfare Report data and linear regression formula for all
+          four quarters of 2025
+
+          Estimated fare = $192.69 + ($0.0573 x route miles)
+          + quarter adjustment
+
+          The quarter adjustment is 
+          $0 in Q1 (the baseline)
+          -$11.00 in Q2
+          -$15.93 in Q3
+          +$4.01 in Q4.
+
+          For example, a 1,000-mile route in Q2 gives
+          $192.69 + $57.30 - $11.00 = **$238.99 per passenger**.
+
+        - **Manual entry** — the user types their own revenue
+          per passenger, if they want to test a different
+          assumption.
+
+        **2. Passenger revenue**
+
+        Passenger revenue = reported passengers x revenue
+        per passenger
+
+        The passenger count is the airline's reported T-100
+        traffic for the selected route and quarter
+
+        **3. Cargo revenue**
+
+        Cargo revenue = departures x cargo revenue per flight
+
+        Cargo revenue per flight is a user assumption
+        (default $1,000), because route-level cargo revenue
+        is not published.
+
+        **4. Total revenue and profit**
+
+        Total revenue = passenger revenue + cargo revenue
+
+        Estimated profit or loss = total revenue - total
+        cost
+        """
+    )
+
+        
     st.subheader("Understanding the limitations")
     st.markdown(
         """
