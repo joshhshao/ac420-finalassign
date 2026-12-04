@@ -181,8 +181,7 @@ with help_tab:
           DOT Consumer Airfare Report data and linear regression formula for all
           four quarters of 2025
 
-          Estimated fare = $192.69 + ($0.0573 x route miles)
-          + quarter adjustment
+          Estimated fare = $192.69 + ($0.0573 x route miles) + quarter adjustment
 
              The quarter adjustment is:
 
